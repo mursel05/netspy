@@ -363,8 +363,8 @@
           <tbody id="rows"></tbody>
         </table>
         <div class="empty" id="empty" style="display: none">
-          <div class="big">No fetch calls yet</div>
-          <div>Waiting for your server to make a request…</div>
+          <div class="big" id="empty-title">No fetch calls yet</div>
+          <div id="empty-hint">Waiting for your server to make a request…</div>
         </div>
       </div>
 
@@ -385,6 +385,8 @@
     <script>
       const rowsEl = document.getElementById("rows");
       const emptyEl = document.getElementById("empty");
+      const emptyTitleEl = document.getElementById("empty-title");
+      const emptyHintEl = document.getElementById("empty-hint");
       const tableEl = document.getElementById("table");
       const countEl = document.getElementById("count");
       const pendingEl = document.getElementById("pending-count");
@@ -449,6 +451,13 @@
           : order;
 
         if (ids.length === 0) {
+          const filteredOut = order.length > 0;
+          emptyTitleEl.textContent = filteredOut
+            ? "No requests match the filter"
+            : "No fetch calls yet";
+          emptyHintEl.textContent = filteredOut
+            ? `${order.length} hidden by "${filterInput.value.trim()}"`
+            : "Waiting for your server to make a request…";
           rowsEl.innerHTML = "";
           emptyEl.style.display = "flex";
           tableEl.style.display = "none";
@@ -474,7 +483,10 @@
         const pendingCount = order.filter(
           (id) => entryMap.get(id)?.status === "pending",
         ).length;
-        countEl.textContent = `${order.length} request${order.length === 1 ? "" : "s"}`;
+        const noun = `request${order.length === 1 ? "" : "s"}`;
+        countEl.textContent = filterText
+          ? `${ids.length} of ${order.length} ${noun}`
+          : `${order.length} ${noun}`;
         pendingEl.textContent =
           pendingCount > 0 ? `${pendingCount} pending` : "";
       }
