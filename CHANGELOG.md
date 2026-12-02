@@ -3,6 +3,21 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **Panel request count respects the filter.** With a filter active, the footer
+  now shows "7 of 8 requests" instead of the unfiltered total.
+- **Filter with no matches no longer says "No fetch calls yet".** The panel now
+  says no requests match the filter and how many are hidden.
+- Author name in `package.json` is spelled "Haxverdiyev".
+
+### Docs
+
+- README: demo GIF, a features list, and a shorter MCP section; the full MCP
+  reference (tools, security model, architecture) moved to `docs/mcp.md`.
+
 ## [1.0.1] - 2026-11-22
 
 ### Changed
